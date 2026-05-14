@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover"/>
+  <title>Zafyier Services • Kenya's #1 Phone Store | All Brands</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-primary: #030712;
+      --bg-secondary: #0a0f1c;
+      --bg-card: rgba(255, 255, 255, 0.02);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-medium: rgba(255, 255, 255, 0.1);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #00d4ff;
+      --accent-purple: #8b5cf6;
+      --accent-green: #10b981;
+      --accent-orange: #f59e0b;
+      --accent-red: #ef4444;
+      --gradient-primary: linear-gradient(135deg, #00d4ff, #8b5cf6);
+      --gradient-secondary: linear-gradient(135deg, #8b5cf6, #ec4899);
+      --glass-bg: rgba(15, 23, 42, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.2);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-spring: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated Background */
+    .bg-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      animation: floatGlow 8s ease-in-out infinite;
+    }
+    .bg-glow-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+      bottom: -150px;
+      left: -150px;
+      animation: floatGlow 10s ease-in-out infinite reverse;
+    }
+    @keyframes floatGlow {
+      0%,100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--gradient-primary); border-radius: var(--radius-full); }
+
+    /* ========== SUPER MODERN NAVIGATION ========== */
+    .nav-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5000;
+      width: 92%;
+      max-width: 1300px;
+      transition: all var(--transition-smooth);
+    }
+
+    .nav-inner {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: all var(--transition-smooth);
+    }
+
+    .nav-scrolled .nav-inner {
+      background: rgba(10, 15, 28, 0.92);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Logo */
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo-icon {
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .logo-pulse {
+      position: absolute;
+      inset: -4px;
+      background: var(--gradient-primary);
+      border-radius: 16px;
+      opacity: 0.3;
+      z-index: 0;
+      animation: logoPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%,100% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.1); opacity: 0.6; }
+    }
+
+    .logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+    .logo-text span {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Desktop Nav Links - Pill Style */
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-full);
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .nav-pills li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+      position: relative;
+    }
+
+    .nav-pills li a:hover {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .nav-pills li a.active {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .nav-pills li a .nav-icon {
+      margin-right: 4px;
+      font-size: 11px;
+    }
+
+    /* Nav Right Section */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Modern Search */
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-form-modern {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      transition: all var(--transition-smooth);
+      backdrop-filter: blur(10px);
+    }
+
+    .search-form-modern:focus-within {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 212, 255, 0.05);
+      box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.08), var(--shadow-glow);
+    }
+
+    .search-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 6px 0 14px;
+    }
+
+    .search-icon-modern {
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: color var(--transition-fast);
+    }
+    .search-form-modern:focus-within .search-icon-modern {
+      color: var(--accent-cyan);
+    }
+
+    #searchInputModern {
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      width: 130px;
+      padding: 9px 0;
+      transition: width var(--transition-smooth);
+      font-family: 'Inter', sans-serif;
+    }
+    #searchInputModern:focus {
+      width: 200px;
+    }
+    #searchInputModern::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-kbd {
+      display: flex;
+      gap: 2px;
+      margin-right: 6px;
+    }
+    .search-kbd span {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      font-size: 9px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Buttons */
+    .btn-glass-nav {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-weight: 500;
+      font-size: 12px;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-glass-nav:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta-nav {
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 12px;
+      text-decoration: none;
+      background: var(--gradient-primary);
+      color: #000;
+      border: none;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, 0.25);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-cta-nav:hover {
+      box-shadow: 0 6px 30px rgba(0, 212, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all var(--transition-fast);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Mobile Menu Panel */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 4000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .mobile-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-panel {
+      position: fixed;
+      top: 16px;
+      right: -380px;
+      width: 340px;
+      max-width: 90vw;
+      bottom: 16px;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(40px);
+      z-index: 4500;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 24px 20px;
+      overflow-y: auto;
+      box-shadow: -10px 0 50px rgba(0,0,0,0.6);
+    }
+    .mobile-panel.active {
+      right: 16px;
+    }
+    .mobile-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .mobile-close-btn {
+      background: rgba(255,255,255,0.06);
+      border: none;
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+    .mobile-close-btn:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .mobile-nav-group {
+      margin-bottom: 20px;
+    }
+    .mobile-nav-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding: 0 12px;
+    }
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      margin-bottom: 2px;
+    }
+    .mobile-nav-link:hover {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-primary);
+    }
+    .mobile-nav-link i {
+      width: 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .mobile-nav-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 16px 0;
+    }
+    .mobile-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* Search Suggestions Dropdown */
+    .suggestions-dropdown-modern {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 350px;
+      max-height: 380px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(30px);
+      z-index: 6000;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      padding: 8px;
+    }
+    .suggestion-header {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      padding: 8px 14px 6px;
+    }
+    .suggestion-item-modern {
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+      border-radius: var(--radius-md);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .suggestion-item-modern:hover,
+    .suggestion-item-modern.active {
+      background: rgba(0, 212, 255, 0.08);
+      color: #fff;
+    }
+    .suggestion-icon-sm {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .suggestion-item-modern strong {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+    .suggestion-badge {
+      font-size: 9px;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .badge-smartphone { background: rgba(0,212,255,0.15); color: var(--accent-cyan); }
+    .badge-feature { background: rgba(245,158,11,0.15); color: var(--accent-orange); }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 150px 5% 80px;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-content {
+      flex: 1 1 420px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .hero-chip .chip-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    }
+    .hero-content h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(42px, 8vw, 70px);
+      line-height: 1.08;
+      margin-bottom: 16px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+    .hero-content h1 .gradient-text {
+      background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-content p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .hero-stats-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: left;
+    }
+    .hero-stat .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary-lg {
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      background: var(--gradient-primary);
+      color: #000;
+      border: none;
+      transition: all var(--transition-fast);
+      box-shadow: 0 4px 25px rgba(0, 212, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary-lg:hover {
+      box-shadow: 0 8px 35px rgba(0, 212, 255, 0.45);
+      transform: translateY(-2px);
+    }
+    .btn-outline-lg {
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.02);
+    }
+    .btn-outline-lg:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .hero-visual {
+      flex: 1 1 380px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-phone-mockup {
+      width: 100%;
+      max-width: 340px;
+      animation: floatPhone 5s ease-in-out infinite;
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6));
+    }
+    @keyframes floatPhone {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-18px) rotate(1deg); }
+      60% { transform: translateY(-6px) rotate(-0.5deg); }
+    }
+    .floating-card {
+      position: absolute;
+      background: rgba(15,23,42,0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 11px;
+      box-shadow: var(--shadow-lg);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+    .floating-card.card-1 {
+      top: 10%;
+      right: -10px;
+      animation-delay: 0s;
+    }
+    .floating-card.card-2 {
+      bottom: 20%;
+      left: -20px;
+      animation-delay: 1.5s;
+    }
+    @keyframes floatCard {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ========== STATS SECTION ========== */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      padding: 20px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-card-modern {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      transition: all var(--transition-smooth);
+    }
+    .stat-card-modern:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-3px);
+      border-color: rgba(0,212,255,0.2);
+    }
+    .stat-card-modern .stat-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .stat-card-modern h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card-modern p {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ========== SECTION HEADERS ========== */
+    .section-header {
+      text-align: center;
+      padding: 70px 20px 30px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .section-header h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 6vw, 46px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 14px;
+    }
+
+    /* ========== PRODUCT GRID ========== */
+    .products-grid {
+      padding: 10px 5% 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .product-card-modern {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-smooth);
+      position: relative;
+    }
+    .product-card-modern:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(0,212,255,0.05);
+    }
+    .product-card-modern .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      z-index: 2;
+      backdrop-filter: blur(10px);
+    }
+    .badge-new { background: rgba(0,212,255,0.2); color: var(--accent-cyan); border: 1px solid rgba(0,212,255,0.3); }
+    .badge-hot { background: rgba(239,68,68,0.2); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.3); }
+    .badge-value { background: rgba(16,185,129,0.2); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-feature-phone { background: rgba(245,158,11,0.2); color: var(--accent-orange); border: 1px solid rgba(245,158,11,0.3); }
+
+    .product-image-wrap {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(255,255,255,0.02);
+    }
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card-modern:hover .product-image-wrap img {
+      transform: scale(1.06);
+    }
+    .product-details {
+      padding: 18px;
+    }
+    .product-details h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      letter-spacing: -0.3px;
+    }
+    .product-details .spec-line {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .price-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 6px 0;
+    }
+    .btn-wa {
+      width: 100%;
+      background: #25D366;
+      border: none;
+      color: #fff;
+      padding: 11px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+    }
+    .btn-wa:hover {
+      background: #1eb958;
+      box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+      transform: scale(1.02);
+    }
+
+    /* ========== FEATURES ========== */
+    .features-grid {
+      padding: 20px 5% 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition-smooth);
+    }
+    .feature-card:hover {
+      background: rgba(255,255,255,0.04);
+      transform: translateY(-3px);
+      border-color: rgba(0,212,255,0.15);
+    }
+    .feature-icon-circle {
+      width: 48px;
+      height: 48px;
+      background: rgba(0,212,255,0.08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .feature-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ========== TESTIMONIALS ========== */
+    .testimonials-grid {
+      padding: 20px 5% 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+    }
+    .testimonial-card .stars {
+      color: var(--accent-orange);
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .testimonial-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .testimonial-author img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(0,212,255,0.2);
+    }
+    .testimonial-author strong {
+      font-size: 13px;
+    }
+    .testimonial-author span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ========== CTA BANNER ========== */
+    .cta-banner {
+      margin: 30px 5% 50px;
+      padding: 50px 30px;
+      background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-xl);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-banner h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .cta-banner p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: rgba(3,6,18,0.95);
+      padding: 50px 5% 30px;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    .footer-col a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      margin-bottom: 6px;
+      transition: color var(--transition-fast);
+    }
+    .footer-col a:hover { color: var(--accent-cyan); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 20px;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* ========== FLOATING ELEMENTS ========== */
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+      z-index: 999;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.45);
+      transition: all var(--transition-spring);
+      text-decoration: none;
+    }
+    .floating-wa-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.6);
+    }
+    .floating-wa-btn .wa-tooltip {
+      position: absolute;
+      right: 70px;
+      background: rgba(0,0,0,0.9);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+    .floating-wa-btn:hover .wa-tooltip {
+      opacity: 1;
+    }
+
+    /* Toast */
+    .toast-modern {
+      position: fixed;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      padding: 14px 24px;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(0,212,255,0.25);
+      z-index: 10000;
+      opacity: 0;
+      transition: all var(--transition-spring);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    .toast-modern.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .toast-link {
+      background: #25D366;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Flash highlight */
+    .flash-highlight {
+      animation: elasticFlash 1.4s ease-in-out;
+      border: 2px solid var(--accent-cyan) !important;
+      box-shadow: 0 0 45px rgba(0,212,255,0.4) !important;
+    }
+    @keyframes elasticFlash {
+      0% { box-shadow: 0 0 0 0px rgba(0,212,255,0.8); transform: scale(1); }
+      50% { box-shadow: 0 0 35px 12px rgba(0,212,255,0.5); transform: scale(1.025); }
+      100% { box-shadow: 0 0 0 0px rgba(0,212,255,0); transform: scale(1); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .nav-pills { display: none; }
+      .mobile-menu-btn { display: flex; }
+      #searchInputModern { width: 100px; }
+      #searchInputModern:focus { width: 160px; }
+      .btn-glass-nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-container { width: 96%; top: 8px; }
+      .nav-inner { padding: 6px 10px; border-radius: var(--radius-lg); }
+      .logo-text { font-size: 17px; }
+      .logo-icon-wrap { width: 34px; height: 34px; }
+      .logo-icon { font-size: 15px; border-radius: 10px; }
+      #searchInputModern { width: 70px; font-size: 11px; }
+      #searchInputModern:focus { width: 120px; }
+      .search-kbd { display: none; }
+      .btn-cta-nav { padding: 7px 12px; font-size: 10px; }
+      .hero { padding: 120px 4% 40px; text-align: center; }
+      .hero-content h1 { font-size: 36px; }
+      .hero-buttons { justify-content: center; }
+      .hero-stats-row { justify-content: center; }
+      .floating-card { display: none; }
+      .products-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <div class="nav-container" id="navContainer">
+    <div class="nav-inner">
+      <a href="#" class="">
+        <div class="">
+          <div class=""></div>
+          <div class=""><i class=""></i></div>
+        </div>
+        <div class="logo-text">Zafyier<span>.</span></div>
+      </a>
+
+      <ul class="nav-pills" id="desktopNavLinks">
+        <li><a href="#home" class="active"><i class="fas fa-home nav-icon"></i> Home</a></li>
+        <li><a href="#smartphones"><i class="fas fa-mobile-alt nav-icon"></i> Smartphones</a></li>
+        <li><a href="#featurephones"><i class="fas fa-phone nav-icon"></i> Button Phones</a></li>
+        <li><a href="#features"><i class="fas fa-star nav-icon"></i> Features</a></li>
+        <li><a href="#reviews"><i class="fas fa-comment nav-icon"></i> Reviews</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="search-wrapper">
+          <form id="searchFormModern" class="search-form-modern" autocomplete="off">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search search-icon-modern"></i>
+              <input type="search" id="searchInputModern" placeholder="Search any phone..." aria-label="Search phones">
+              <div class="search-kbd"><span>⌘</span><span>K</span></div>
+            </div>
+            <div id="suggestionsBoxModern" class="suggestions-dropdown-modern" hidden></div>
+          </form>
+        </div>
+        <a href="#smartphones" class="btn-glass-nav">Browse All</a>
+        <a href="https://wa.me/254711604859" class="btn-cta-nav" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fas fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="mobile-panel-header">
+      <div class="logo-text" style="font-size:18px;">Zafyier<span>.</span></div>
+      <button class="mobile-close-btn" id="mobileCloseBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mobile-nav-group">
+      <div class="mobile-nav-label">Menu</div>
+      <a href="#home" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="#smartphones" class="mobile-nav-link"><i class="fas fa-mobile-alt"></i> Smartphones</a>
+      <a href="#featurephones" class="mobile-nav-link"><i class="fas fa-phone"></i> Button Phones (Kabambe)</a>
+      <a href="#features" class="mobile-nav-link"><i class="fas fa-star"></i> Features</a>
+      <a href="#reviews" class="mobile-nav-link"><i class="fas fa-comment"></i> Reviews</a>
+    </div>
+    <hr class="mobile-nav-divider">
+    <a href="https://wa.me/254711604859" class="mobile-wa-btn">
+      <i class="fab fa-whatsapp fa-lg"></i> Chat on WhatsApp
+    </a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-chip">
+        <span class="chip-dot"></span>
+      </div>
+      <h1>Every Phone in <span class="gradient-text">Kenya</span> Right Here</h1>
+      <p>From flagship smartphones to reliable kabambe button phones. Samsung, iPhone, Tecno, Infinix, Nokia, Oppo, Xiaomi & 20+ brands. Instant WhatsApp ordering with same-day Nairobi delivery.</p>
+      <div class="hero-stats-row">
+        <div class="hero-stat"><div class="stat-number" id="heroClients">8,500</div><div class="stat-label">HAPPY CUSTOMERS</div></div>
+        <div class="hero-stat"><div class="stat-number" id="heroPhones">200</div><div class="stat-label">PHONE MODELS</div></div>
+        <div class="hero-stat"><div class="stat-number">24/7</div><div class="stat-label">SUPPORT</div></div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#smartphones" class="btn-primary-lg"><i class="fas fa-mobile-alt"></i> Explore Phones <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/254700000000" class="btn-outline-lg"><i class="fab fa-whatsapp"></i> Instant Order</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-phone-mockup" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000&auto=format&fit=crop" alt="Latest phones Kenya">
+      <div class="floating-card card-1">📱 <strong>Samsung S24 Ultra</strong><br><span style="color:#00d4ff;">KSh 172,000</span></div>
+      <div class="floating-card card-2">📞 <strong>Nokia 105</strong><br><span style="color:#f59e0b;">KSh 1,800</span></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats-strip">
+    <div class="stat-card-modern"><div class="stat-icon"></div><h2 id="clients">0</h2><p>Happy Customers</p></div>
+    <div class="stat-card-modern"><div class="stat-icon"></div><h2 id="orders">0</h2><p>Orders Delivered</p></div>
+    <div class="stat-card-modern"><div class="stat-icon"></div><h2>200+</h2><p>Phone Models</p></div>
+    <div class="stat-card-modern"><div class="stat-icon"></div><h2>100%</h2><p>Original Products</p></div>
+  </section>
+
+  <!-- ========== SMARTPHONES ========== -->
+  <div class="section-header" id="smartphones">
+    
+    <h2>All Smartphones in Kenya</h2>
+    <p>Samsung • iPhone • Tecno • Infinix • Xiaomi • Oppo • Realme • Google • OnePlus & more</p>
+  </div>
+  <section class="products-grid">
+    <div class="product-card-modern" id="samsung-s24-ultra"><span class="card-badge badge-hot">🔥 Bestseller</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&auto=format&fit=crop" alt="Samsung S24 Ultra"></div><div class="product-details"><h3>Samsung Galaxy S24 Ultra</h3><p class="spec-line">512GB • 12GB RAM • AI Camera • S Pen</p><div class="price-tag">KSh 172,000</div><button class="btn-wa" onclick="orderProduct('Samsung Galaxy S24 Ultra','172000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="samsung-a55"><span class="card-badge badge-value">Best Value</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&auto=format&fit=crop" alt="Samsung A55"></div><div class="product-details"><h3>Samsung Galaxy A55 5G</h3><p class="spec-line">256GB • 8GB RAM • 50MP Camera</p><div class="price-tag">KSh 45,000</div><button class="btn-wa" onclick="orderProduct('Samsung Galaxy A55','45000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="samsung-a15"><span class="card-badge badge-value">Budget</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=400&auto=format&fit=crop" alt="Samsung A15"></div><div class="product-details"><h3>Samsung Galaxy A15</h3><p class="spec-line">128GB • 4GB RAM • 5000mAh</p><div class="price-tag">KSh 18,500</div><button class="btn-wa" onclick="orderProduct('Samsung Galaxy A15','18500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="iphone-15-pro-max"><span class="card-badge badge-new">New</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&auto=format&fit=crop" alt="iPhone 15 Pro Max"></div><div class="product-details"><h3>iPhone 15 Pro Max</h3><p class="spec-line">256GB • Titanium • A17 Pro</p><div class="price-tag">KSh 210,000</div><button class="btn-wa" onclick="orderProduct('iPhone 15 Pro Max','210000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="iphone-14"><span class="card-badge badge-new">Popular</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1678652197831-2d180705cd2c?w=400&auto=format&fit=crop" alt="iPhone 14"></div><div class="product-details"><h3>iPhone 14</h3><p class="spec-line">128GB • A15 Chip • Dual Camera</p><div class="price-tag">KSh 115,000</div><button class="btn-wa" onclick="orderProduct('iPhone 14','115000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="tecno-camon-30"><span class="card-badge badge-hot">🔥 Hot</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&auto=format&fit=crop" alt="Tecno Camon 30"></div><div class="product-details"><h3>Tecno Camon 30 Pro</h3><p class="spec-line">256GB • 8GB RAM • 50MP Selfie</p><div class="price-tag">KSh 28,500</div><button class="btn-wa" onclick="orderProduct('Tecno Camon 30 Pro','28500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="tecno-spark-20"><span class="card-badge badge-value">Value</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&auto=format&fit=crop" alt="Tecno Spark 20"></div><div class="product-details"><h3>Tecno Spark 20 Pro</h3><p class="spec-line">256GB • 8GB RAM • 108MP</p><div class="price-tag">KSh 19,500</div><button class="btn-wa" onclick="orderProduct('Tecno Spark 20 Pro','19500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="infinix-hot-40"><span class="card-badge badge-hot">🔥 Hot</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&auto=format&fit=crop" alt="Infinix Hot 40"></div><div class="product-details"><h3>Infinix Hot 40 Pro</h3><p class="spec-line">128GB • 8GB RAM • 50MP</p><div class="price-tag">KSh 18,500</div><button class="btn-wa" onclick="orderProduct('Infinix Hot 40 Pro','18500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="redmi-note-13"><span class="card-badge badge-value">Top Value</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&auto=format&fit=crop" alt="Redmi Note 13"></div><div class="product-details"><h3>Xiaomi Redmi Note 13 Pro</h3><p class="spec-line">256GB • 8GB RAM • 200MP</p><div class="price-tag">KSh 32,000</div><button class="btn-wa" onclick="orderProduct('Redmi Note 13 Pro','32000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="oppo-reno-11"><span class="card-badge badge-new">New</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&auto=format&fit=crop" alt="Oppo Reno 11"></div><div class="product-details"><h3>Oppo Reno 11 5G</h3><p class="spec-line">256GB • 8GB RAM • 50MP</p><div class="price-tag">KSh 42,000</div><button class="btn-wa" onclick="orderProduct('Oppo Reno 11','42000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="pixel-8"><span class="card-badge badge-new">Premium</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&auto=format&fit=crop" alt="Pixel 8"></div><div class="product-details"><h3>Google Pixel 8 Pro</h3><p class="spec-line">256GB • AI Powered • 50MP</p><div class="price-tag">KSh 135,000</div><button class="btn-wa" onclick="orderProduct('Google Pixel 8 Pro','135000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="oneplus-12"><span class="card-badge badge-new">Flagship</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&auto=format&fit=crop" alt="OnePlus 12"></div><div class="product-details"><h3>OnePlus 12</h3><p class="spec-line">512GB • 16GB RAM • Hasselblad</p><div class="price-tag">KSh 125,000</div><button class="btn-wa" onclick="orderProduct('OnePlus 12','125000')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+  </section>
+
+  <!-- ========== BUTTON PHONES ========== -->
+  <div class="section-header" id="featurephones">
+    
+    <h2>Button Phones (Kabambe)</h2>
+    <p>Nokia • Itel • Tecno • Samsung • Long battery • Torch • FM Radio • Dual SIM</p>
+  </div>
+  <section class="products-grid">
+    <div class="product-card-modern" id="nokia-105"><span class="card-badge badge-feature-phone">Kabambe</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=400&auto=format&fit=crop" alt="Nokia 105"></div><div class="product-details"><h3>Nokia 105 (2024)</h3><p class="spec-line">1.8" • Torch • FM Radio • 800mAh</p><div class="price-tag">KSh 1,800</div><button class="btn-wa" onclick="orderProduct('Nokia 105','1800')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="nokia-110"><span class="card-badge badge-feature-phone">4G Kabambe</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&auto=format&fit=crop" alt="Nokia 110"></div><div class="product-details"><h3>Nokia 110 4G</h3><p class="spec-line">1.8" • 4G • YouTube • FM • Torch</p><div class="price-tag">KSh 3,800</div><button class="btn-wa" onclick="orderProduct('Nokia 110 4G','3800')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="nokia-215"><span class="card-badge badge-feature-phone">Internet</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&auto=format&fit=crop" alt="Nokia 215"></div><div class="product-details"><h3>Nokia 215 4G</h3><p class="spec-line">2.4" • 4G • Internet • Camera</p><div class="price-tag">KSh 4,500</div><button class="btn-wa" onclick="orderProduct('Nokia 215 4G','4500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="nokia-3310"><span class="card-badge badge-hot">🔥 Classic</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&auto=format&fit=crop" alt="Nokia 3310"></div><div class="product-details"><h3>Nokia 3310 (2017)</h3><p class="spec-line">2.4" • 2MP Camera • 1200mAh</p><div class="price-tag">KSh 4,800</div><button class="btn-wa" onclick="orderProduct('Nokia 3310','4800')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="itel-it2080"><span class="card-badge badge-feature-phone">Budget</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&auto=format&fit=crop" alt="Itel IT2080"></div><div class="product-details"><h3>Itel IT2080</h3><p class="spec-line">1.77" • Torch • FM • 1000mAh</p><div class="price-tag">KSh 1,200</div><button class="btn-wa" onclick="orderProduct('Itel IT2080','1200')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="itel-it2160"><span class="card-badge badge-feature-phone">Dual SIM</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?w=400&auto=format&fit=crop" alt="Itel IT2160"></div><div class="product-details"><h3>Itel IT2160</h3><p class="spec-line">1.8" • FM • Torch • Dual SIM</p><div class="price-tag">KSh 1,400</div><button class="btn-wa" onclick="orderProduct('Itel IT2160','1400')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="tecno-t402"><span class="card-badge badge-feature-phone">Tecno</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?w=400&auto=format&fit=crop" alt="Tecno T402"></div><div class="product-details"><h3>Tecno T402</h3><p class="spec-line">1.77" • FM • Torch • 1500mAh</p><div class="price-tag">KSh 1,500</div><button class="btn-wa" onclick="orderProduct('Tecno T402','1500')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+
+    <div class="product-card-modern" id="samsung-e1200"><span class="card-badge badge-feature-phone">Samsung</span><div class="product-image-wrap"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&auto=format&fit=crop" alt="Samsung E1200"></div><div class="product-details"><h3>Samsung E1200</h3><p class="spec-line">1.52" • Torch • Dual SIM • 800mAh</p><div class="price-tag">KSh 1,800</div><button class="btn-wa" onclick="orderProduct('Samsung E1200','1800')"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button></div></div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <div class="section-header" id="features">
+    
+    <h2>The Zafyier Advantage</h2>
+    <p>What makes us Kenya's most trusted phone store</p>
+  </div>
+  <section class="features-grid">
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-truck-fast"></i></div><h3>Lightning Delivery</h3><p>Same-day Nairobi & next-day countrywide via reliable courier partners.</p></div>
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-shield-halved"></i></div><h3>Official Warranty</h3><p>All phones come with manufacturer warranty & dedicated after-sale support.</p></div>
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-mobile-screen-button"></i></div><h3>Smart + Button Phones</h3><p>From premium smartphones to reliable kabambe — every type available.</p></div>
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-headset"></i></div><h3>24/7 WhatsApp Support</h3><p>Real human support any time. We're always online to help you.</p></div>
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-credit-card"></i></div><h3>Flexible Payments</h3><p>M-Pesa, cash on delivery, bank transfer — whatever works for you.</p></div>
+    <div class="feature-card"><div class="feature-icon-circle"><i class="fas fa-certificate"></i></div><h3>100% Original</h3><p>Every product is genuine. No counterfeits. Ever.</p></div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <div class="section-header" id="reviews">
+    
+    <h2>Loved by Kenyans</h2>
+    <p>Real feedback from our customers</p>
+  </div>
+  <section class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Ordered my Samsung S24 Ultra and received it the same day in Nairobi. The phone is original with full warranty. Best service ever!"</p>
+      <div class="testimonial-author"><img src="https://randomuser.me/api/portraits/women/44.jpg"><div><strong>Faith Wanjiru</strong><span>Nairobi</span></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Got a Nokia 105 for my mom in Kisumu. Delivered in 2 days. She loves the torch and long battery. Thank you Zafyier!"</p>
+      <div class="testimonial-author"><img src="https://randomuser.me/api/portraits/men/32.jpg"><div><strong>Brian Otieno</strong><span>Kisumu</span></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Finally a store with every phone brand in Kenya. The WhatsApp ordering is so easy. I've bought 3 phones from them already."</p>
+      <div class="testimonial-author"><img src="https://randomuser.me/api/portraits/women/65.jpg"><div><strong>Sharon Akinyi</strong><span>Mombasa</span></div></div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <div class="cta-banner">
+    <h2>Ready to Get Your New Phone? 📱</h2>
+    <p>Order via WhatsApp now and get same-day delivery in Nairobi. Countrywide shipping available.</p>
+    <a href="https://wa.me/254711604859" class="btn-primary-lg" style="display:inline-flex; margin:0 auto;">
+      <i class="fab fa-whatsapp"></i> Chat on WhatsApp Now <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Zafyier Services</h4>
+        <p style="color:var(--text-muted); font-size:12px;">Kenya's #1 phone store. All brands, all models, all original.</p>
+        <div style="display:flex; gap:12px; margin-top:12px;">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#smartphones">Smartphones</a>
+        <a href="#featurephones">Button Phones</a>
+        <a href="#features">Features</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="https://wa.me/254700000000">WhatsApp Chat</a>
+        <a href="#">Delivery Info</a>
+        <a href="#">Warranty</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p style="color:var(--text-muted); font-size:12px;">📍 Nairobi, Kenya</p>
+        <p style="color:var(--text-muted); font-size:12px;">📞 0711604859</p>
+        <p style="color:var(--text-muted); font-size:12px;">✉️ info@zafyier.co.ke</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Zafyier Services. All Rights Reserved. | Kenya's Premium Phone Store</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/254711604859" class="floating-wa-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tooltip">Chat with us!</span>
+  </a>
+
+  <!-- Toast Notification -->
+  <div id="searchToast" class="toast-modern"></div>
+
+  <script>
+    (function() {
+      // ===== COUNTER ANIMATION =====
+      const clientsEl = document.getElementById('clients');
+      const ordersEl = document.getElementById('orders');
+      if(clientsEl) animateValue(clientsEl, 0, 8520, 2000);
+      if(ordersEl) animateValue(ordersEl, 0, 21450, 2000);
+      
+      function animateValue(el, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          el.innerText = Math.floor(progress * (end - start) + start).toLocaleString();
+          if (progress < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      }
+
+      // ===== ORDER FUNCTION =====
+      window.orderProduct = function(name, price) {
+        const message = `Hello Zafyier, I want to order: ${name} at KSh ${price}. Is it available for delivery?`;
+        window.open(`https://wa.me/254700000000?text=${encodeURIComponent(message)}`, '_blank');
+      };
+
+      // ===== MOBILE MENU =====
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+      const mobileOverlay = document.getElementById('mobileOverlay');
+      const mobilePanel = document.getElementById('mobilePanel');
+      
+      function openMobileMenu() {
+        mobileOverlay.classList.add('active');
+        mobilePanel.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileMenu() {
+        mobileOverlay.classList.remove('active');
+        mobilePanel.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+      mobileCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileOverlay.addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // ===== NAV SCROLL =====
+      const navContainer = document.getElementById('navContainer');
+      window.addEventListener('scroll', () => {
+        navContainer.classList.toggle('nav-scrolled', window.scrollY > 50);
+      });
+
+      // ===== COMPLETE PHONE DATABASE =====
+      const productsData = [
+        // SMARTPHONES
+        { name: "Samsung Galaxy S24 Ultra", keywords: ["samsung","s24","ultra","galaxy"], id: "samsung-s24-ultra", category: "smartphone" },
+        { name: "Samsung Galaxy S24", keywords: ["samsung","s24","galaxy"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy S23 Ultra", keywords: ["samsung","s23","ultra"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy S23", keywords: ["samsung","s23"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy S22 Ultra", keywords: ["samsung","s22","ultra"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy Z Fold 5", keywords: ["samsung","fold","z fold","foldable"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy Z Flip 5", keywords: ["samsung","flip","z flip","foldable"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy A55", keywords: ["samsung","a55","a series","midrange"], id: "samsung-a55", category: "smartphone" },
+        { name: "Samsung Galaxy A35", keywords: ["samsung","a35"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy A25", keywords: ["samsung","a25"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy A15", keywords: ["samsung","a15","budget"], id: "samsung-a15", category: "smartphone" },
+        { name: "Samsung Galaxy A05s", keywords: ["samsung","a05","a05s","cheap"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy A04e", keywords: ["samsung","a04","entry"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy M14", keywords: ["samsung","m14","m series"], id: null, category: "smartphone" },
+        { name: "Samsung Galaxy M34", keywords: ["samsung","m34"], id: null, category: "smartphone" },
+        
+        { name: "iPhone 15 Pro Max", keywords: ["iphone","15","pro max","apple","ios","titanium"], id: "iphone-15-pro-max", category: "smartphone" },
+        { name: "iPhone 15 Pro", keywords: ["iphone","15 pro","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 15 Plus", keywords: ["iphone","15 plus","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 15", keywords: ["iphone","15","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 14 Pro Max", keywords: ["iphone","14 pro max","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 14 Pro", keywords: ["iphone","14 pro","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 14", keywords: ["iphone","14","apple"], id: "iphone-14", category: "smartphone" },
+        { name: "iPhone 13 Pro Max", keywords: ["iphone","13 pro max","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 13", keywords: ["iphone","13","apple"], id: null, category: "smartphone" },
+        { name: "iPhone 12", keywords: ["iphone","12","apple"], id: null, category: "smartphone" },
+        { name: "iPhone SE 2022", keywords: ["iphone","se","2022","apple","budget"], id: null, category: "smartphone" },
+        
+        { name: "Tecno Camon 30 Pro", keywords: ["tecno","camon","30","pro","camera","50mp"], id: "tecno-camon-30", category: "smartphone" },
+        { name: "Tecno Camon 30", keywords: ["tecno","camon","30"], id: null, category: "smartphone" },
+        { name: "Tecno Camon 20 Pro", keywords: ["tecno","camon","20","pro"], id: null, category: "smartphone" },
+        { name: "Tecno Spark 20 Pro", keywords: ["tecno","spark","20","pro","108mp"], id: "tecno-spark-20", category: "smartphone" },
+        { name: "Tecno Spark 20", keywords: ["tecno","spark","20"], id: null, category: "smartphone" },
+        { name: "Tecno Spark 10 Pro", keywords: ["tecno","spark","10","pro"], id: null, category: "smartphone" },
+        { name: "Tecno Spark 10C", keywords: ["tecno","spark","10c","budget"], id: null, category: "smartphone" },
+        { name: "Tecno Pop 8", keywords: ["tecno","pop","8","entry","cheap"], id: null, category: "smartphone" },
+        { name: "Tecno Pop 7", keywords: ["tecno","pop","7"], id: null, category: "smartphone" },
+        { name: "Tecno Phantom X2", keywords: ["tecno","phantom","x2","premium"], id: null, category: "smartphone" },
+        { name: "Tecno Phantom V Fold", keywords: ["tecno","phantom","v fold","foldable"], id: null, category: "smartphone" },
+        { name: "Tecno Pova 5 Pro", keywords: ["tecno","pova","5","pro","gaming"], id: null, category: "smartphone" },
+        { name: "Tecno Pova 5", keywords: ["tecno","pova","5","gaming"], id: null, category: "smartphone" },
+        
+        { name: "Infinix Hot 40 Pro", keywords: ["infinix","hot","40","pro"], id: "infinix-hot-40", category: "smartphone" },
+        { name: "Infinix Hot 40", keywords: ["infinix","hot","40"], id: null, category: "smartphone" },
+        { name: "Infinix Hot 30", keywords: ["infinix","hot","30"], id: null, category: "smartphone" },
+        { name: "Infinix Note 40 Pro", keywords: ["infinix","note","40","pro"], id: null, category: "smartphone" },
+        { name: "Infinix Note 40", keywords: ["infinix","note","40"], id: null, category: "smartphone" },
+        { name: "Infinix Note 30", keywords: ["infinix","note","30"], id: null, category: "smartphone" },
+        { name: "Infinix Smart 8 HD", keywords: ["infinix","smart","8","hd","budget"], id: null, category: "smartphone" },
+        { name: "Infinix Smart 8", keywords: ["infinix","smart","8"], id: null, category: "smartphone" },
+        { name: "Infinix Zero 30", keywords: ["infinix","zero","30","premium"], id: null, category: "smartphone" },
+        { name: "Infinix GT 10 Pro", keywords: ["infinix","gt","10","pro","gaming"], id: null, category: "smartphone" },
+        { name: "Infinix GT 20 Pro", keywords: ["infinix","gt","20","gaming"], id: null, category: "smartphone" },
+        
+        { name: "Xiaomi Redmi Note 13 Pro", keywords: ["xiaomi","redmi","note","13","pro","200mp"], id: "redmi-note-13", category: "smartphone" },
+        { name: "Xiaomi Redmi Note 13", keywords: ["xiaomi","redmi","note","13"], id: null, category: "smartphone" },
+        { name: "Xiaomi Redmi Note 12 Pro", keywords: ["xiaomi","redmi","note","12","pro"], id: null, category: "smartphone" },
+        { name: "Xiaomi Redmi Note 12", keywords: ["xiaomi","redmi","note","12"], id: null, category: "smartphone" },
+        { name: "Xiaomi Redmi 13C", keywords: ["xiaomi","redmi","13c","budget"], id: null, category: "smartphone" },
+        { name: "Xiaomi Redmi 12C", keywords: ["xiaomi","redmi","12c","entry"], id: null, category: "smartphone" },
+        { name: "Xiaomi Redmi A2", keywords: ["xiaomi","redmi","a2","cheap"], id: null, category: "smartphone" },
+        { name: "Xiaomi Poco X6 Pro", keywords: ["xiaomi","poco","x6","pro","gaming"], id: null, category: "smartphone" },
+        { name: "Xiaomi Poco X5 Pro", keywords: ["xiaomi","poco","x5","pro"], id: null, category: "smartphone" },
+        { name: "Xiaomi Poco F5", keywords: ["xiaomi","poco","f5"], id: null, category: "smartphone" },
+        { name: "Xiaomi Poco C65", keywords: ["xiaomi","poco","c65","budget"], id: null, category: "smartphone" },
+        { name: "Xiaomi 14", keywords: ["xiaomi","14","flagship"], id: null, category: "smartphone" },
+        { name: "Xiaomi 13T Pro", keywords: ["xiaomi","13t","pro"], id: null, category: "smartphone" },
+        
+        { name: "Oppo Reno 11 5G", keywords: ["oppo","reno","11","5g"], id: "oppo-reno-11", category: "smartphone" },
+        { name: "Oppo Reno 10", keywords: ["oppo","reno","10"], id: null, category: "smartphone" },
+        { name: "Oppo Reno 8T", keywords: ["oppo","reno","8t"], id: null, category: "smartphone" },
+        { name: "Oppo A78", keywords: ["oppo","a78","budget"], id: null, category: "smartphone" },
+        { name: "Oppo A58", keywords: ["oppo","a58"], id: null, category: "smartphone" },
+        { name: "Oppo A38", keywords: ["oppo","a38","cheap"], id: null, category: "smartphone" },
+        { name: "Oppo A18", keywords: ["oppo","a18","entry"], id: null, category: "smartphone" },
+        
+        { name: "Realme C67", keywords: ["realme","c67","budget"], id: null, category: "smartphone" },
+        { name: "Realme C55", keywords: ["realme","c55"], id: null, category: "smartphone" },
+        { name: "Realme C53", keywords: ["realme","c53"], id: null, category: "smartphone" },
+        { name: "Realme 12 Pro 5G", keywords: ["realme","12","pro","5g"], id: null, category: "smartphone" },
+        { name: "Realme 11 Pro", keywords: ["realme","11","pro"], id: null, category: "smartphone" },
+        { name: "Realme 10", keywords: ["realme","10"], id: null, category: "smartphone" },
+        { name: "Realme GT 5", keywords: ["realme","gt","5","gaming"], id: null, category: "smartphone" },
+        { name: "Realme Narzo 60", keywords: ["realme","narzo","60"], id: null, category: "smartphone" },
+        
+        { name: "Google Pixel 8 Pro", keywords: ["google","pixel","8 pro","ai","camera"], id: "pixel-8", category: "smartphone" },
+        { name: "Google Pixel 8", keywords: ["google","pixel","8"], id: null, category: "smartphone" },
+        { name: "Google Pixel 7 Pro", keywords: ["google","pixel","7 pro"], id: null, category: "smartphone" },
+        { name: "Google Pixel 7a", keywords: ["google","pixel","7a","budget"], id: null, category: "smartphone" },
+        
+        { name: "OnePlus 12", keywords: ["oneplus","12","flagship","hasselblad"], id: "oneplus-12", category: "smartphone" },
+        { name: "OnePlus 11", keywords: ["oneplus","11"], id: null, category: "smartphone" },
+        { name: "OnePlus Nord 3", keywords: ["oneplus","nord","3","midrange"], id: null, category: "smartphone" },
+        { name: "OnePlus Nord CE 3", keywords: ["oneplus","nord","ce","3"], id: null, category: "smartphone" },
+        
+        { name: "Nokia G42 5G", keywords: ["nokia","g42","5g","smartphone"], id: null, category: "smartphone" },
+        { name: "Nokia G22", keywords: ["nokia","g22","smartphone"], id: null, category: "smartphone" },
+        { name: "Nokia XR21", keywords: ["nokia","xr21","rugged"], id: null, category: "smartphone" },
+        
+        { name: "Huawei P60 Pro", keywords: ["huawei","p60","pro"], id: null, category: "smartphone" },
+        { name: "Huawei Mate 50 Pro", keywords: ["huawei","mate","50"], id: null, category: "smartphone" },
+        { name: "Huawei Nova 11", keywords: ["huawei","nova","11"], id: null, category: "smartphone" },
+        
+        { name: "Sony Xperia 1 V", keywords: ["sony","xperia","1 v","premium"], id: null, category: "smartphone" },
+        { name: "Sony Xperia 5 V", keywords: ["sony","xperia","5 v"], id: null, category: "smartphone" },
+        
+        { name: "Vivo V29 5G", keywords: ["vivo","v29","5g"], id: null, category: "smartphone" },
+        { name: "Vivo V27", keywords: ["vivo","v27"], id: null, category: "smartphone" },
+        { name: "Vivo Y36", keywords: ["vivo","y36","budget"], id: null, category: "smartphone" },
+        { name: "Vivo X90 Pro", keywords: ["vivo","x90","pro","flagship"], id: null, category: "smartphone" },
+        
+        { name: "Motorola G84 5G", keywords: ["motorola","g84","moto"], id: null, category: "smartphone" },
+        { name: "Motorola G54", keywords: ["motorola","g54","moto"], id: null, category: "smartphone" },
+        { name: "Motorola Edge 40", keywords: ["motorola","edge","40"], id: null, category: "smartphone" },
+        { name: "Motorola Razr 40", keywords: ["motorola","razr","40","foldable"], id: null, category: "smartphone" },
+        
+        { name: "Honor X9b", keywords: ["honor","x9b"], id: null, category: "smartphone" },
+        { name: "Honor 90", keywords: ["honor","90"], id: null, category: "smartphone" },
+        { name: "Honor Magic 5 Pro", keywords: ["honor","magic","5 pro"], id: null, category: "smartphone" },
+        
+        { name: "Nothing Phone 2", keywords: ["nothing","phone 2","glyph"], id: null, category: "smartphone" },
+        { name: "Nothing Phone 1", keywords: ["nothing","phone 1"], id: null, category: "smartphone" },
+        
+        { name: "Asus ROG Phone 7", keywords: ["asus","rog","phone 7","gaming"], id: null, category: "smartphone" },
+        { name: "Asus Zenfone 10", keywords: ["asus","zenfone","10","compact"], id: null, category: "smartphone" },
+
+        // BUTTON PHONES (FEATURE PHONES / KABAMBE)
+        { name: "Nokia 105", keywords: ["nokia","105","button","kabambe","feature phone","torch","cheap"], id: "nokia-105", category: "feature" },
+        { name: "Nokia 105 (2024)", keywords: ["nokia","105","2024","button","kabambe"], id: "nokia-105", category: "feature" },
+        { name: "Nokia 106", keywords: ["nokia","106","button","kabambe","torch"], id: null, category: "feature" },
+        { name: "Nokia 110 4G", keywords: ["nokia","110","4g","button","youtube","kabambe"], id: "nokia-110", category: "feature" },
+        { name: "Nokia 130", keywords: ["nokia","130","button","music","kabambe"], id: null, category: "feature" },
+        { name: "Nokia 150", keywords: ["nokia","150","button","camera","kabambe"], id: null, category: "feature" },
+        { name: "Nokia 210", keywords: ["nokia","210","button","internet","kabambe"], id: null, category: "feature" },
+        { name: "Nokia 215 4G", keywords: ["nokia","215","4g","button","internet","kabambe"], id: "nokia-215", category: "feature" },
+        { name: "Nokia 220 4G", keywords: ["nokia","220","4g","button"], id: null, category: "feature" },
+        { name: "Nokia 225 4G", keywords: ["nokia","225","4g","button","facebook"], id: null, category: "feature" },
+        { name: "Nokia 3310", keywords: ["nokia","3310","classic","button","legendary","kabambe"], id: "nokia-3310", category: "feature" },
+        { name: "Nokia 3310 2017", keywords: ["nokia","3310","2017","button","classic"], id: "nokia-3310", category: "feature" },
+        { name: "Nokia 5310 XpressMusic", keywords: ["nokia","5310","xpressmusic","music","mp3","button","kabambe"], id: null, category: "feature" },
+        { name: "Nokia 2660 Flip", keywords: ["nokia","2660","flip","button","fold"], id: null, category: "feature" },
+        { name: "Nokia 2720 Flip", keywords: ["nokia","2720","flip","button","kaios"], id: null, category: "feature" },
+        { name: "Nokia 8210 4G", keywords: ["nokia","8210","4g","button","classic"], id: null, category: "feature" },
+        { name: "Nokia 5710 XpressAudio", keywords: ["nokia","5710","button","earbuds"], id: null, category: "feature" },
+        
+        { name: "Itel IT2080", keywords: ["itel","it2080","button","kabambe","torch","cheap"], id: "itel-it2080", category: "feature" },
+        { name: "Itel IT2160", keywords: ["itel","it2160","button","kabambe","dual sim"], id: "itel-it2160", category: "feature" },
+        { name: "Itel IT2171", keywords: ["itel","it2171","button","kabambe"], id: null, category: "feature" },
+        { name: "Itel IT2180", keywords: ["itel","it2180","button"], id: null, category: "feature" },
+        { name: "Itel IT5230", keywords: ["itel","it5230","button","camera","internet","big screen"], id: null, category: "feature" },
+        { name: "Itel IT5607", keywords: ["itel","it5607","button","big battery","strong"], id: null, category: "feature" },
+        { name: "Itel IT5610", keywords: ["itel","it5610","button","strong"], id: null, category: "feature" },
+        { name: "Itel Magic X", keywords: ["itel","magic x","button","big screen"], id: null, category: "feature" },
+        { name: "Itel Power 70", keywords: ["itel","power 70","button","battery"], id: null, category: "feature" },
+        
+        { name: "Tecno T101", keywords: ["tecno","t101","button","kabambe","cheap"], id: null, category: "feature" },
+        { name: "Tecno T201", keywords: ["tecno","t201","button"], id: null, category: "feature" },
+        { name: "Tecno T301", keywords: ["tecno","t301","button"], id: null, category: "feature" },
+        { name: "Tecno T402", keywords: ["tecno","t402","button","kabambe","torch","fm"], id: "tecno-t402", category: "feature" },
+        { name: "Tecno T601", keywords: ["tecno","t601","button","camera"], id: null, category: "feature" },
+        { name: "Tecno T901", keywords: ["tecno","t901","button","4g","camera","kabambe"], id: null, category: "feature" },
+        
+        { name: "Samsung E1200", keywords: ["samsung","e1200","button","kabambe","torch","guru"], id: "samsung-e1200", category: "feature" },
+        { name: "Samsung Guru Plus", keywords: ["samsung","guru","plus","button","kabambe","fm"], id: null, category: "feature" },
+        { name: "Samsung Guru 1200", keywords: ["samsung","guru","1200","button"], id: null, category: "feature" },
+        { name: "Samsung E2252", keywords: ["samsung","e2252","button","dual sim"], id: null, category: "feature" },
+        { name: "Samsung Metro 313", keywords: ["samsung","metro","313","button"], id: null, category: "feature" },
+      ];
+
+      // ===== SEARCH FUNCTIONALITY =====
+      const searchInput = document.getElementById('searchInputModern');
+      const suggestionsBox = document.getElementById('suggestionsBoxModern');
+      const searchForm = document.getElementById('searchFormModern');
+      const toast = document.getElementById('searchToast');
+      let focusIndex = -1;
+      let debounceTimer;
+
+      function showToast(text, isAction = false, productName = '') {
+        if(!toast) return;
+        toast.classList.add('show');
+        if(isAction && productName) {
+          const wa = `https://wa.me/254700000000?text=${encodeURIComponent(`Hi Zafyier, I'm looking for ${productName}. Is it available?`)}`;
+          toast.innerHTML = `<span>${text}</span> <a href="${wa}" target="_blank" class="toast-link">Order Now</a>`;
+        } else {
+          toast.innerHTML = `<span>${text}</span>`;
+        }
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 5000);
+      }
+
+      function renderSuggestions(matches, query) {
+        suggestionsBox.innerHTML = '';
+        if(matches.length === 0) {
+          suggestionsBox.innerHTML = '<div class="suggestion-item-modern"><span class="suggestion-icon-sm">🔍</span> No results found. Try a different search.</div>';
+          suggestionsBox.removeAttribute('hidden');
+          return;
+        }
+        
+        const smartphones = matches.filter(p => p.category === 'smartphone');
+        const features = matches.filter(p => p.category === 'feature');
+        
+        if(smartphones.length > 0) {
+          suggestionsBox.innerHTML += '<div class="suggestion-header">📱 Smartphones</div>';
+          smartphones.slice(0, 5).forEach(product => {
+            suggestionsBox.appendChild(createSuggestionItem(product, query));
+          });
+        }
+        if(features.length > 0) {
+          suggestionsBox.innerHTML += '<div class="suggestion-header">📞 Button Phones (Kabambe)</div>';
+          features.slice(0, 5).forEach(product => {
+            suggestionsBox.appendChild(createSuggestionItem(product, query));
+          });
+        }
+        suggestionsBox.removeAttribute('hidden');
+      }
+
+      function createSuggestionItem(product, query) {
+        const div = document.createElement('div');
+        div.className = 'suggestion-item-modern';
+        const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escapedQuery})`, 'gi');
+        div.innerHTML = `
+          <span class="suggestion-icon-sm">${product.category === 'feature' ? '📞' : '📱'}</span>
+          <span>${product.name.replace(regex, '<strong>$1</strong>')}</span>
+          <span class="suggestion-badge ${product.category === 'feature' ? 'badge-feature' : 'badge-smartphone'}">${product.category === 'feature' ? 'Kabambe' : 'Phone'}</span>
+        `;
+        div.addEventListener('click', () => {
+          searchInput.value = product.name;
+          suggestionsBox.setAttribute('hidden', '');
+          handleProductSelection(product);
+        });
+        return div;
+      }
+
+      function handleProductSelection(product) {
+        if (product.id) {
+          const targetElement = document.getElementById(product.id);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetElement.classList.add('flash-highlight');
+            setTimeout(() => targetElement.classList.remove('flash-highlight'), 1400);
+            showToast(`✅ Found "${product.name}"!`);
+          } else {
+            showToast(`📱 "${product.name}" is available!`, true, product.name);
+          }
+        } else {
+          showToast(`📱 "${product.name}" is in stock!`, true, product.name);
+        }
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim().toLowerCase();
+        focusIndex = -1;
+        if(!val) { suggestionsBox.setAttribute('hidden',''); return; }
+        
+        suggestionsBox.innerHTML = '<div class="suggestion-item-modern"><span class="suggestion-icon-sm" style="animation: pulse 1.5s infinite;">⏳</span> Searching all phones...</div>';
+        suggestionsBox.removeAttribute('hidden');
+        
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          const keywords = val.split(/\s+/);
+          const filtered = productsData.filter(p => {
+            const searchString = `${p.name.toLowerCase()} ${p.keywords.join(' ')} ${p.category}`;
+            return keywords.every(kw => searchString.includes(kw));
+          });
+          renderSuggestions(filtered, val);
+        }, 200);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        const items = suggestionsBox.querySelectorAll('.suggestion-item-modern');
+        if(!items.length || suggestionsBox.hasAttribute('hidden')) return;
+        
+        if(e.key === 'ArrowDown') { e.preventDefault(); focusIndex = (focusIndex + 1) % items.length; }
+        else if(e.key === 'ArrowUp') { e.preventDefault(); focusIndex = (focusIndex - 1 + items.length) % items.length; }
+        else if(e.key === 'Enter' && focusIndex >= 0) { e.preventDefault(); items[focusIndex].click(); return; }
+        else if(e.key === 'Enter') { e.preventDefault(); searchForm.dispatchEvent(new Event('submit')); return; }
+        
+        items.forEach((item, i) => item.classList.toggle('active', i === focusIndex));
+        if(focusIndex >= 0) items[focusIndex].scrollIntoView({ block: 'nearest' });
+      });
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = searchInput.value.trim().toLowerCase();
+        if(!val) return;
+        
+        const keywords = val.split(/\s+/);
+        const bestMatch = productsData.find(p => {
+          const searchString = `${p.name.toLowerCase()} ${p.keywords.join(' ')} ${p.category}`;
+          return keywords.every(kw => searchString.includes(kw));
+        });
+        
+        if(bestMatch) {
+          suggestionsBox.setAttribute('hidden','');
+          handleProductSelection(bestMatch);
+        } else {
+          showToast('❌ Phone not found. Try another search or contact us.');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!searchForm.contains(e.target)) suggestionsBox.setAttribute('hidden','');
+      });
+
+      // Keyboard shortcut Ctrl+K / Cmd+K
+      document.addEventListener('keydown', (e) => {
+        if((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // Active nav link
+      const navLinks = document.querySelectorAll('.nav-pills a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
